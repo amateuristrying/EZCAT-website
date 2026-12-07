@@ -173,6 +173,8 @@ h1, h2, h3, p, blockquote { margin: 0; }
 .platform-list svg { width: 1.375rem; height: 1.375rem; }
 .platform-list strong { font-weight: 500; }
 .platform-list span { margin-left: auto; color: #60616a; font-size: 0.8125rem; }
+.platform-list a span + svg { margin-left: 0; }
+.platform-note { font-size: 0.8125rem; line-height: 1.5; color: #60616a; margin: -0.125rem 0.25rem 0; }
 .dialog-action { font-size: 1.0625rem; padding: 1rem 1.25rem; margin-top: 0.1875rem; }
 .docs-content { display: grid; gap: 1.1875rem; }
 .docs-content h3 { font-size: 1.0625rem; font-weight: 600; margin-bottom: 0.3125rem; }

@@ -3,8 +3,9 @@
 export const siteLinks = {
   // Hosted web deployment or GitHub releases web package
   webApp: 'https://github.com/amateuristrying/EZCAT/releases',
-  // Standalone Android release APK from companion repo releases
-  android: 'https://github.com/amateuristrying/EZCAT/releases/download/main/ezcat-android-main.apk',
+  // Native Kotlin Android app. The EZCAT release workflow publishes ezcat-android.apk on every
+  // release, so this always serves the newest signed build.
+  android: 'https://github.com/amateuristrying/EZCAT/releases/latest/download/ezcat-android.apk',
   // iOS is in development; App Store / TestFlight pending
   ios: null as string | null,
   // Internal documentation route
