@@ -278,14 +278,15 @@ export default function Home() {
           <DialogDescription>Choose your platform below to install EZCAT or explore the release packages.</DialogDescription>
           <div className="platform-list">
             {([
-              { label: 'Android (Standalone APK)', Icon: Smartphone, href: siteLinks.android, note: 'Direct APK download' },
+              { label: 'Android app (APK)', Icon: Smartphone, href: siteLinks.android, note: 'Direct APK download', meta: 'Android 8+ · 29 MB' },
               { label: 'Web release package', Icon: Monitor, href: siteLinks.webApp, note: 'GitHub Releases' },
               { label: 'iOS (In development)', Icon: Smartphone, href: siteLinks.ios, note: 'Coming soon' }
-            ]).map(({ label, Icon, href, note }) =>
-              href ? <a key={label} href={href} target="_blank" rel="noopener noreferrer"><Icon /><strong>{label}</strong><ArrowUpRight /></a> :
+            ] as { label: string; Icon: typeof Smartphone; href: string | null; note: string; meta?: string }[]).map(({ label, Icon, href, note, meta }) =>
+              href ? <a key={label} href={href} target="_blank" rel="noopener noreferrer"><Icon /><strong>{label}</strong>{meta && <span>{meta}</span>}<ArrowUpRight /></a> :
                 <div key={label}><Icon /><strong>{label}</strong><span>{note}</span></div>
             )}
           </div>
+          <p className="platform-note">Had an earlier version of EZCAT? Uninstall it once before installing this one. The new app is a fresh native build.</p>
           <a className="button button-solid dialog-action" href={siteLinks.releases} target="_blank" rel="noopener noreferrer">View All Releases on GitHub <ArrowUpRight /></a>
         </>}
         {panel === 'docs' && <>
